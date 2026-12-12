@@ -1,9 +1,11 @@
 from django.conf import settings
 from django.http import HttpResponse
 from django.urls import include, path, re_path
+from django.views.decorators.cache import never_cache
 from django.views.generic import TemplateView
 
 
+@never_cache
 def spa_index(request):
     index_file = settings.FRONTEND_DIST_DIR / "index.html"
     if index_file.exists():

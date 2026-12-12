@@ -12,39 +12,27 @@ interface RouteMapProps {
   onSelectCheckpoint: (cp: Checkpoint | null) => void;
 }
 
-const RASTER_STYLE: maplibregl.StyleSpecification = {
+const PRIMARY_MAP_STYLE = "https://tiles.openfreemap.org/styles/bright";
+
+const FALLBACK_RASTER_STYLE: maplibregl.StyleSpecification = {
   version: 8,
   sources: {
-    "basemap-base": {
+    basemap: {
       type: "raster",
       tiles: [
-        "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
       ],
       tileSize: 256,
       attribution: "Tiles Esri, HERE, Garmin, OpenStreetMap contributors",
     },
-    "basemap-labels": {
-      type: "raster",
-      tiles: [
-        "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
-      ],
-      tileSize: 256,
-    },
   },
   layers: [
     {
-      id: "basemap-base-layer",
+      id: "basemap-layer",
       type: "raster",
-      source: "basemap-base",
+      source: "basemap",
       minzoom: 0,
-      maxzoom: 16,
-    },
-    {
-      id: "basemap-labels-layer",
-      type: "raster",
-      source: "basemap-labels",
-      minzoom: 0,
-      maxzoom: 16,
+      maxzoom: 18,
     },
   ],
 };
@@ -252,16 +240,27 @@ export function RouteMap({
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
+    let loaded = false;
+    let switchedToFallback = false;
+
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: RASTER_STYLE,
+      style: PRIMARY_MAP_STYLE,
       center: [-98.5, 39.8],
       zoom: 4,
     });
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 
+    map.on("error", () => {
+      if (!loaded && !switchedToFallback) {
+        switchedToFallback = true;
+        map.setStyle(FALLBACK_RASTER_STYLE);
+      }
+    });
+
     map.on("load", () => {
+      loaded = true;
       map.addSource("corridor-heatmap", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },

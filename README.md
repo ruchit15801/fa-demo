@@ -88,7 +88,7 @@ Open `http://127.0.0.1:8000` to verify Django serving the compiled React app thr
 
 ## Free hosting (Koyeb or Render)
 
-No external API keys are required because geocoding (Photon/Nominatim), routing (OSRM), weather (Open-Meteo), and map tiles (Esri Light Gray Canvas) all use free public endpoints.
+No external API keys are required because geocoding (Photon/Nominatim), routing (OSRM), weather (Open-Meteo), and map tiles (OpenFreeMap with Esri fallback) all use free public endpoints.
 
 ### Option A: Koyeb (Free Nano Web Service via Dockerfile)
 
