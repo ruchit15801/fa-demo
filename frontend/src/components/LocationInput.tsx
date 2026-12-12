@@ -27,7 +27,7 @@ export function LocationInput({
   const [activeIndex, setActiveIndex] = useState(-1);
   const [loading, setLoading] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const skipNextFetch = useRef(false);
+  const hasTypedRef = useRef(false);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -40,8 +40,7 @@ export function LocationInput({
   }, []);
 
   useEffect(() => {
-    if (skipNextFetch.current) {
-      skipNextFetch.current = false;
+    if (!hasTypedRef.current) {
       return;
     }
 
@@ -56,9 +55,11 @@ export function LocationInput({
       setLoading(true);
       try {
         const results = await searchLocations(trimmed);
-        setSuggestions(results);
-        setActiveIndex(-1);
-        setOpen(results.length > 0);
+        if (hasTypedRef.current) {
+          setSuggestions(results);
+          setActiveIndex(-1);
+          setOpen(results.length > 0);
+        }
       } finally {
         setLoading(false);
       }
@@ -68,7 +69,7 @@ export function LocationInput({
   }, [value]);
 
   const pickOption = (option: LocationOption) => {
-    skipNextFetch.current = true;
+    hasTypedRef.current = false;
     onSelectLocation(option);
     setOpen(false);
     setSuggestions([]);
@@ -104,9 +105,15 @@ export function LocationInput({
           id={id}
           type="text"
           value={value}
-          onChange={(e) => onTextChange(e.target.value)}
+          onChange={(e) => {
+            hasTypedRef.current = true;
+            onTextChange(e.target.value);
+          }}
           onFocus={() => {
-            if (suggestions.length > 0) setOpen(true);
+            if (hasTypedRef.current && suggestions.length > 0) setOpen(true);
+          }}
+          onBlur={() => {
+            hasTypedRef.current = false;
           }}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}

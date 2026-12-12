@@ -14,7 +14,10 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() in ("1", "true", "yes")
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,.onrender.com").split(",")
+    for host in os.environ.get(
+        "DJANGO_ALLOWED_HOSTS",
+        "localhost,127.0.0.1,.onrender.com,.koyeb.app",
+    ).split(",")
     if host.strip()
 ]
 
@@ -95,7 +98,9 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 STATICFILES_DIRS = []
 if (FRONTEND_DIST_DIR / "assets").exists():
-    STATICFILES_DIRS.append(("assets", FRONTEND_DIST_DIR / "assets"))
+    STATICFILES_DIRS.append(FRONTEND_DIST_DIR / "assets")
+
+WHITENOISE_USE_FINDERS = True
 
 STORAGES = {
     "staticfiles": {

@@ -86,9 +86,22 @@ python manage.py runserver 8000
 
 Open `http://127.0.0.1:8000` to verify Django serving the compiled React app through WhiteNoise.
 
-## Free hosting on Render
+## Free hosting (Koyeb or Render)
 
-No external API keys are required because geocoding (Photon/Nominatim), routing (OSRM), weather (Open-Meteo), and map tiles (CARTO) all use free public endpoints.
+No external API keys are required because geocoding (Photon/Nominatim), routing (OSRM), weather (Open-Meteo), and map tiles (OpenStreetMap) all use free public endpoints.
+
+### Option A: Koyeb (Free Nano Web Service via Dockerfile)
+
+1. Push this repository to GitHub.
+2. In Koyeb, select **Create Web Service > GitHub** and pick your repository.
+3. Choose the **Free** instance, set **Builder** to **Dockerfile**, and set the port to `8000`.
+4. Add these environment variables:
+   - `DJANGO_DEBUG=false`
+   - `DJANGO_SECRET_KEY=<any long random string>`
+   - `DJANGO_ALLOWED_HOSTS=.koyeb.app,localhost,127.0.0.1`
+5. Deploy to get your live `https://<app-name>.koyeb.app` URL.
+
+### Option B: Render (Free Blueprint)
 
 1. Push this repository to GitHub.
 2. Log in to Render and choose **New > Blueprint** (or **New > Web Service**).

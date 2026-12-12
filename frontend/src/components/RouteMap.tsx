@@ -17,13 +17,9 @@ const RASTER_STYLE: maplibregl.StyleSpecification = {
   sources: {
     basemap: {
       type: "raster",
-      tiles: [
-        "https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-        "https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-        "https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-      ],
+      tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
       tileSize: 256,
-      attribution: "Map data OpenStreetMap contributors, CARTO",
+      attribution: "Map data OpenStreetMap contributors",
     },
   },
   layers: [
@@ -33,6 +29,10 @@ const RASTER_STYLE: maplibregl.StyleSpecification = {
       source: "basemap",
       minzoom: 0,
       maxzoom: 19,
+      paint: {
+        "raster-saturation": -0.45,
+        "raster-brightness-min": 0.05,
+      },
     },
   ],
 };
