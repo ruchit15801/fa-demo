@@ -89,7 +89,7 @@ def _query_osrm(coords_list: list[tuple[float, float]], alternatives: bool = Fal
         resp.raise_for_status()
         payload = resp.json()
     except requests.RequestException as exc:
-        raise RoutingError(f"Routing service request failed: {exc}") from exc
+        raise RoutingError("Routing service is temporarily unavailable. Please try again.") from exc
 
     if payload.get("code") != "Ok":
         raise RoutingError(payload.get("message") or "Could not compute a driving route.")

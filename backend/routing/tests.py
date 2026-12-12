@@ -13,6 +13,7 @@ from routing.risk import (
     summarize_route_risk,
 )
 from routing.services.routing import sample_route_checkpoints
+from routing.services.weather import WeatherError, _fetch_weather_batch
 
 
 class RiskClassificationTests(TestCase):
@@ -220,3 +221,24 @@ class AnalyzeRoutesAPITests(TestCase):
         self.assertEqual(body["recommended_route_id"], "route-2")
         self.assertTrue(body["routes"][0]["is_recommended"])
         self.assertEqual(body["routes"][0]["risk_summary"]["severe_miles"], 0.0)
+
+
+class WeatherFallbackTests(TestCase):
+    @patch("routing.services.weather._fetch_met_norway_point")
+    @patch("routing.services.weather._fetch_open_meteo_chunk")
+    def test_falls_back_to_met_norway_when_open_meteo_rate_limits(self, mock_om, mock_met):
+        mock_om.side_effect = WeatherError("Open-Meteo returned HTTP 429.")
+        mock_met.return_value = {
+            "hourly": {
+                "time": ["2026-12-12T12:00:00+00:00"],
+                "wind_speed_10m": [15.0],
+                "wind_gusts_10m": [20.0],
+                "rain": [0.0],
+                "snowfall": [0.0],
+                "temperature_2m": [40.0],
+            }
+        }
+        series = _fetch_weather_batch([(39.75, -105.0)], "2026-12-12", "2026-12-14")
+        self.assertEqual(len(series), 1)
+        self.assertEqual(series[0]["hourly"]["wind_speed_10m"][0], 15.0)
+        mock_met.assert_called_once_with(39.75, -105.0)

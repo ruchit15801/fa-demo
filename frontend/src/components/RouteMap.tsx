@@ -546,7 +546,7 @@ export function RouteMap({
       <div ref={containerRef} className="w-full h-full" />
 
       {/* Top-left compact risk legend */}
-      <div className="absolute top-3 left-3 z-10 bg-white/95 backdrop-blur-sm border border-stone-200 rounded-lg px-3 py-2 shadow-sm flex flex-wrap items-center gap-3 text-[11px]">
+      <div className="absolute top-3 left-3 right-14 sm:right-auto z-10 bg-white/95 backdrop-blur-sm border border-stone-200 rounded-lg px-2.5 sm:px-3 py-2 shadow-sm flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
         <span className="font-semibold text-stone-700">Risk Legend:</span>
         {(["low", "moderate", "high", "severe", "no_travel"] as const).map((level) => (
           <span key={level} className="inline-flex items-center gap-1.5 text-stone-700">
@@ -561,7 +561,7 @@ export function RouteMap({
 
       {/* Bottom floating 0-48h forecast slider */}
       {analysis && (
-        <div className="absolute bottom-4 left-3 right-3 md:left-6 md:right-6 z-10 bg-white/95 backdrop-blur-sm border border-stone-200 rounded-xl p-3.5 shadow-lg">
+        <div className="absolute bottom-3 sm:bottom-4 left-2.5 right-2.5 md:left-6 md:right-6 z-10 bg-white/95 backdrop-blur-sm border border-stone-200 rounded-xl p-3 sm:p-3.5 shadow-lg">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <div className="flex items-center gap-2.5">
               <button

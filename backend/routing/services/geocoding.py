@@ -82,7 +82,7 @@ def search_locations(query: str, limit: int = 6) -> list[dict]:
                         }
                     )
         except requests.RequestException as exc:
-            raise GeocodingError(f"Geocoding service unreachable: {exc}") from exc
+            raise GeocodingError("Location lookup service is temporarily unavailable. Please try again.") from exc
 
     cache.set(cache_key, results, 600)
     return results

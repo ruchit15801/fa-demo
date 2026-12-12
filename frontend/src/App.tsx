@@ -97,7 +97,7 @@ export function App() {
   };
 
   return (
-    <div className="h-screen flex flex-col bg-stone-100 text-stone-900 overflow-hidden">
+    <div className="h-dvh flex flex-col bg-stone-100 text-stone-900 overflow-hidden">
       {/* Header */}
       <header className="h-14 bg-white border-b border-stone-200 px-4 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2.5">
@@ -152,7 +152,7 @@ export function App() {
       <div className="flex-1 flex min-h-0">
         {/* Left Dispatch Panel */}
         <aside
-          className={`w-full lg:w-[440px] xl:w-[470px] bg-stone-50 border-r border-stone-200 flex-col min-h-0 shrink-0 ${
+          className={`w-full lg:w-[440px] xl:w-[470px] bg-stone-50 border-r border-stone-200 flex-col min-h-0 shrink-0 overflow-x-hidden ${
             mobileView === "planner" ? "flex" : "hidden lg:flex"
           }`}
         >
@@ -223,7 +223,7 @@ export function App() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div>
                   <label
                     htmlFor="departure-input"
@@ -288,9 +288,9 @@ export function App() {
               </div>
 
               {error && (
-                <div className="flex items-start gap-2 text-xs text-red-800 bg-red-50 border border-red-200 rounded-lg p-2.5">
+                <div className="flex items-start gap-2 text-xs text-red-800 bg-red-50 border border-red-200 rounded-lg p-2.5 min-w-0">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
-                  <span>{error}</span>
+                  <span className="min-w-0 break-words leading-relaxed">{error}</span>
                 </div>
               )}
 
