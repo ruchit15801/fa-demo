@@ -15,24 +15,36 @@ interface RouteMapProps {
 const RASTER_STYLE: maplibregl.StyleSpecification = {
   version: 8,
   sources: {
-    basemap: {
+    "basemap-base": {
       type: "raster",
-      tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+      tiles: [
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+      ],
       tileSize: 256,
-      attribution: "Map data OpenStreetMap contributors",
+      attribution: "Tiles Esri, HERE, Garmin, OpenStreetMap contributors",
+    },
+    "basemap-labels": {
+      type: "raster",
+      tiles: [
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+      ],
+      tileSize: 256,
     },
   },
   layers: [
     {
-      id: "basemap-tiles",
+      id: "basemap-base-layer",
       type: "raster",
-      source: "basemap",
+      source: "basemap-base",
       minzoom: 0,
-      maxzoom: 19,
-      paint: {
-        "raster-saturation": -0.45,
-        "raster-brightness-min": 0.05,
-      },
+      maxzoom: 16,
+    },
+    {
+      id: "basemap-labels-layer",
+      type: "raster",
+      source: "basemap-labels",
+      minzoom: 0,
+      maxzoom: 16,
     },
   ],
 };
