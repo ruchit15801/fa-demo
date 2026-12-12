@@ -105,7 +105,7 @@ No external API keys are required because geocoding (Photon/Nominatim), routing 
 
 1. Push this repository to GitHub.
 2. Log in to Render and choose **New > Blueprint** (or **New > Web Service**).
-3. Connect your GitHub repository. Render reads `render.yaml` automatically and configures the free plan using `./build.sh` and `gunicorn`.
+3. Connect your GitHub repository. Render reads `render.yaml` automatically and deploys the Docker image on the free plan.
 4. Once the build finishes, open your `https://<service-name>.onrender.com` URL.
 
 Note on Render's free tier: free web services spin down after 15 minutes without traffic, so the first request after an idle period can take 30 to 50 seconds to wake up.
